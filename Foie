@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carousel · Foie MTC · Détox ou pas</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal:       #1aaf96;
+  --teal-light: #e6f8f5;
+  --teal-mid:   #b2e8e0;
+  --teal-dark:  #0d7a68;
+  --stag-bg:    #e6f8f5;
+  --stag-ink:   #0d7a68;
+  --stag-acc:   #1aaf96;
+  --exces-bg:   #fff3ee;
+  --exces-ink:  #9c3d18;
+  --exces-acc:  #e06030;
+  --vide-bg:    #eef4fc;
+  --vide-ink:   #1e4d8a;
+  --vide-acc:   #3a7ecb;
+  --blanc:      #ffffff;
+  --creme:      #f7fdfb;
+  --gris-pale:  #f0f7f5;
+  --gris-text:  #4a6b66;
+  --ink:        #0f2d28;
+  --or:         #c8870a;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: #ddeee9;
+  font-family: 'Jost', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px 80px;
+  gap: 6px;
+}
+.page-title {
+  font-family: 'Playfair Display', serif;
+  color: #0d7a68;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-align: center;
+  margin-bottom: 20px;
+  opacity: 0.7;
+}
+.slide {
+  width: 560px;
+  height: 560px;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 8px 40px rgba(0,80,60,0.12);
+}
+.slide-label {
+  color: #0d7a68;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-align: center;
+  margin: 18px 0 4px;
+  font-family: 'Jost', sans-serif;
+  font-weight: 500;
+  opacity: 0.6;
+}
+/* SLIDE 1 */
+.s1 {
+  background: var(--blanc);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 52px 52px;
+  position: relative;
+}
+.s1::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 6px;
+  background: linear-gradient(180deg, var(--teal) 0%, var(--teal-dark) 100%);
+}
+.s1-bg-circle {
+  position: absolute;
+  right: -60px; top: -60px;
+  width: 280px; height: 280px;
+  border-radius: 50%;
+  background: var(--teal-light);
+  opacity: 0.6;
+}
+.s1-bg-circle2 {
+  position: absolute;
+  right: 40px; bottom: -80px;
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  background: var(--teal-mid);
+  opacity: 0.25;
+}
+.s1-eyebrow {
+  font-size: 10px; letter-spacing: 0.3em;
+  text-transform: uppercase; color: var(--teal);
+  font-weight: 600; margin-bottom: 22px;
+  position: relative; z-index: 1;
+}
+.s1-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 38px; font-weight: 400;
+  line-height: 1.15; color: var(--ink);
+  margin-bottom: 20px;
+  position: relative; z-index: 1;
+}
+.s1-title em { font-style: italic; color: var(--teal); }
+.s1-divider { width: 48px; height: 3px; background: var(--teal); margin-bottom: 20px; position: relative; z-index: 1; }
+.s1-sub { font-size: 15px; font-weight: 300; color: var(--gris-text); line-height: 1.7; max-width: 340px; position: relative; z-index: 1; }
+.s1-swipe { position: absolute; bottom: 28px; right: 32px; font-size: 11px; letter-spacing: 0.15em; color: var(--teal); font-weight: 500; text-transform: uppercase; z-index: 1; }
+/* SYNDROMES SLIDES */
+.syndrome-slide { display: grid; grid-template-rows: auto 1fr auto; }
+.s2 { background: var(--blanc); }
+.s2-header { background: var(--stag-bg); padding: 26px 36px 22px; border-bottom: 2px solid var(--stag-acc); display: flex; align-items: center; gap: 18px; }
+.s3 { background: var(--blanc); }
+.s3-header { background: var(--exces-bg); padding: 26px 36px 22px; border-bottom: 2px solid var(--exces-acc); display: flex; align-items: center; gap: 18px; }
+.s4 { background: var(--blanc); }
+.s4-header { background: var(--vide-bg); padding: 26px 36px 22px; border-bottom: 2px solid var(--vide-acc); display: flex; align-items: center; gap: 18px; }
+.syn-num { font-family: 'Playfair Display', serif; font-size: 52px; font-weight: 400; line-height: 1; opacity: 0.25; flex-shrink: 0; }
+.famille-tag { font-size: 9px; letter-spacing: 0.28em; text-transform: uppercase; font-weight: 600; margin-bottom: 5px; display: block; }
+.syn-title { font-family: 'Playfair Display', serif; font-size: 23px; font-weight: 400; line-height: 1.2; }
+.syn-body { padding: 22px 36px; display: flex; flex-direction: column; gap: 0; }
+.syn-metaphor { font-family: 'Playfair Display', serif; font-style: italic; font-size: 14px; line-height: 1.5; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--gris-pale); }
+.sign { display: flex; align-items: flex-start; gap: 12px; font-size: 13.5px; font-weight: 400; line-height: 1.45; padding: 7px 0; border-bottom: 1px solid var(--gris-pale); color: #2a4a45; }
+.sign:last-child { border-bottom: none; }
+.sign-icon { font-size: 14px; margin-top: 1px; flex-shrink: 0; }
+.syn-footer { padding: 14px 36px 18px; display: flex; align-items: center; justify-content: space-between; }
+.detox-pill { display: inline-flex; align-items: center; gap: 7px; padding: 8px 18px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 40px; }
+.pill-ok   { background: #d4f5ef; color: #0a6b58; }
+.pill-warn { background: #fef3d5; color: #8a5e00; }
+.pill-non  { background: #fce8e8; color: #8a2020; }
+.slide-num { font-size: 11px; color: #9bbab6; letter-spacing: 0.1em; }
+/* SLIDE 5 */
+.s5 { background: var(--blanc); display: flex; flex-direction: column; padding: 40px 40px; gap: 0; }
+.s5-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 400; color: var(--ink); margin-bottom: 6px; }
+.s5-sub { font-size: 12px; color: var(--gris-text); font-weight: 300; margin-bottom: 22px; }
+.s5-table { display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.s5-row { display: grid; grid-template-columns: 2.4fr 2.6fr 1.4fr; gap: 0; padding: 14px 18px; align-items: center; }
+.s5-row.row-stag  { background: var(--stag-bg);  border-left: 4px solid var(--stag-acc); }
+.s5-row.row-exces { background: var(--exces-bg); border-left: 4px solid var(--exces-acc); }
+.s5-row.row-vide  { background: var(--vide-bg);  border-left: 4px solid var(--vide-acc); }
+.s5-cell-name { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 400; display: flex; align-items: center; gap: 8px; }
+.s5-cell-name.stag-name  { color: var(--stag-ink); }
+.s5-cell-name.exces-name { color: var(--exces-ink); }
+.s5-cell-name.vide-name  { color: var(--vide-ink); }
+.s5-cell-desc { font-size: 12.5px; font-weight: 300; color: var(--gris-text); line-height: 1.5; padding: 0 12px; }
+.chip { display: inline-block; padding: 5px 12px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; border-radius: 20px; text-align: center; }
+.chip-ok   { background: #d4f5ef; color: #0a6b58; }
+.chip-warn { background: #fef3d5; color: #8a5e00; }
+.chip-non  { background: #fce8e8; color: #8a2020; }
+.s5-note { margin-top: 18px; font-size: 11.5px; color: #7a9e98; font-weight: 300; line-height: 1.6; padding-top: 14px; border-top: 1px solid var(--teal-light); }
+/* SLIDE 6 */
+.s6 {
+  background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal) 100%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 52px 52px; position: relative;
+}
+.s6-bg-text { position: absolute; font-family: 'Playfair Display', serif; font-size: 140px; color: rgba(255,255,255,0.06); font-weight: 700; line-height: 1; pointer-events: none; user-select: none; }
+.s6-eyebrow { font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(255,255,255,0.7); font-weight: 600; margin-bottom: 22px; position: relative; z-index: 1; }
+.s6-quote { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 400; line-height: 1.25; color: #fff; margin-bottom: 24px; position: relative; z-index: 1; }
+.s6-quote em { font-style: italic; color: rgba(255,255,255,0.75); }
+.s6-divider { width: 48px; height: 2px; background: rgba(255,255,255,0.4); margin: 0 auto 22px; position: relative; z-index: 1; }
+.s6-body { font-size: 14px; font-weight: 300; color: rgba(255,255,255,0.85); line-height: 1.8; max-width: 380px; position: relative; z-index: 1; }
+/* SLIDE 7 */
+.s7 {
+  background: var(--blanc);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 48px 52px; position: relative;
+}
+.s7::before { content: ''; position: absolute; top: 24px; left: 24px; width: 44px; height: 44px; border-top: 2px solid var(--teal-mid); border-left: 2px solid var(--teal-mid); }
+.s7::after  { content: ''; position: absolute; bottom: 24px; right: 24px; width: 44px; height: 44px; border-bottom: 2px solid var(--teal-mid); border-right: 2px solid var(--teal-mid); }
+.s7-badge { display: inline-block; background: var(--teal-light); color: var(--teal-dark); font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; font-weight: 600; padding: 6px 16px; margin-bottom: 24px; }
+.s7-title { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 400; color: var(--ink); line-height: 1.3; margin-bottom: 8px; }
+.s7-title em { color: var(--teal); font-style: italic; }
+.s7-divider { width: 48px; height: 3px; background: var(--teal); margin: 20px auto 20px; }
+.s7-sub { font-size: 14px; font-weight: 300; color: var(--gris-text); line-height: 1.7; margin-bottom: 28px; max-width: 360px; }
+.s7-cta { display: inline-block; padding: 14px 32px; background: var(--teal); color: #fff; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; margin-bottom: 24px; }
+.s7-author { font-size: 11px; color: var(--gris-text); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 400; opacity: 0.6; }
+/* CAPTIONS */
+.caption-section { width: 560px; margin-top: 24px; display: flex; flex-direction: column; gap: 14px; }
+.caption-box { background: #fff; padding: 28px 32px; border-top: 4px solid var(--teal); box-shadow: 0 4px 20px rgba(0,80,60,0.08); }
+.caption-box h3 { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--teal); font-family: 'Jost', sans-serif; font-weight: 600; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+.caption-box h3 span { background: var(--teal-light); padding: 3px 10px; color: var(--teal-dark); border-radius: 20px; }
+.caption-box p { font-size: 14px; font-weight: 300; color: #2a4a45; line-height: 1.85; font-family: 'Jost', sans-serif; white-space: pre-line; }
+.caption-box .hashtags { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--teal-light); font-size: 13px; color: var(--teal); font-weight: 400; line-height: 2; opacity: 0.75; }
+</style>
+</head>
+<body>
+
+<p class="page-title">Carousel · Foie MTC · Détox ou pas détox · 7 slides · Palette claire bleu-vert</p>
+
+<!-- SLIDE 1 -->
+<div class="slide-label">1 / 7 · Accroche</div>
+<div class="slide s1">
+  <div class="s1-bg-circle"></div>
+  <div class="s1-bg-circle2"></div>
+  <span class="s1-eyebrow">Foie · Énergétique Chinoise</span>
+  <h2 class="s1-title">
+    Faire une détox,<br>
+    c'est pas toujours<br>
+    <em>une bonne idée.</em>
+  </h2>
+  <div class="s1-divider"></div>
+  <p class="s1-sub">
+    En MTC, tout dépend de ton tableau clinique.<br>
+    3 grandes familles — 3 réponses différentes.
+  </p>
+  <span class="s1-swipe">Swipe pour découvrir →</span>
+</div>
+
+<!-- SLIDE 2 · STAGNATION -->
+<div class="slide-label">2 / 7 · Stagnation du Qi du Foie</div>
+<div class="slide s2 syndrome-slide">
+  <div class="s2-header">
+    <div class="syn-num" style="color:var(--stag-acc);">01</div>
+    <div class="syn-head">
+      <span class="famille-tag" style="color:var(--stag-acc);">Famille · Stagnation</span>
+      <h2 class="syn-title" style="color:var(--stag-ink);">Stagnation du Qi<br>du Foie</h2>
+    </div>
+  </div>
+  <div class="syn-body">
+    <p class="syn-metaphor" style="color:var(--stag-ink); opacity:0.65;">"Un embouteillage énergétique — tout bloque, rien ne circule."</p>
+    <div class="sign"><span class="sign-icon">🌿</span>Oppression ou distension sous les côtes</div>
+    <div class="sign"><span class="sign-icon">🌿</span>Irritabilité, frustration, soupirs fréquents</div>
+    <div class="sign"><span class="sign-icon">🌿</span>Boule dans la gorge sous le stress (Mei He Qi)</div>
+    <div class="sign"><span class="sign-icon">🌿</span>Ballonnements déclenchés par les émotions</div>
+    <div class="sign"><span class="sign-icon">🌿</span>Règles irrégulières, douloureuses, caillots</div>
+  </div>
+  <div class="syn-footer" style="background:var(--stag-bg);">
+    <span class="detox-pill pill-ok">✓ Détox possible</span>
+    <span class="slide-num">2 / 7</span>
+  </div>
+</div>
+
+<!-- SLIDE 3 · EXCÈS -->
+<div class="slide-label">3 / 7 · Excès · Feu du Foie</div>
+<div class="slide s3 syndrome-slide">
+  <div class="s3-header">
+    <div class="syn-num" style="color:var(--exces-acc);">02</div>
+    <div class="syn-head">
+      <span class="famille-tag" style="color:var(--exces-acc);">Famille · Excès</span>
+      <h2 class="syn-title" style="color:var(--exces-ink);">Feu du Foie<br>Yang en excès</h2>
+    </div>
+  </div>
+  <div class="syn-body">
+    <p class="syn-metaphor" style="color:var(--exces-ink); opacity:0.65;">"La stagnation a chauffé — le feu monte le long du méridien."</p>
+    <div class="sign"><span class="sign-icon">🔥</span>Maux de tête pulsatifs · tempes · vertex</div>
+    <div class="sign"><span class="sign-icon">🔥</span>Yeux rouges, brûlants · goût amer au réveil</div>
+    <div class="sign"><span class="sign-icon">🔥</span>Colère vive, impulsivité, emportements soudains</div>
+    <div class="sign"><span class="sign-icon">🔥</span>Visage rouge · bouffées de chaleur · HTA</div>
+    <div class="sign"><span class="sign-icon">🔥</span>Rêves agités · urines foncées</div>
+  </div>
+  <div class="syn-footer" style="background:var(--exces-bg);">
+    <span class="detox-pill pill-warn">⚠ Préparer le terrain d'abord</span>
+    <span class="slide-num">3 / 7</span>
+  </div>
+</div>
+
+<!-- SLIDE 4 · INSUFFISANCE -->
+<div class="slide-label">4 / 7 · Insuffisance · Vide du Foie</div>
+<div class="slide s4 syndrome-slide">
+  <div class="s4-header">
+    <div class="syn-num" style="color:var(--vide-acc);">03</div>
+    <div class="syn-head">
+      <span class="famille-tag" style="color:var(--vide-acc);">Famille · Insuffisance</span>
+      <h2 class="syn-title" style="color:var(--vide-ink);">Vide du Foie<br>Sang &amp; Yin épuisés</h2>
+    </div>
+  </div>
+  <div class="syn-body">
+    <p class="syn-metaphor" style="color:var(--vide-ink); opacity:0.65;">"Batterie à 5% — le foie n'a plus assez pour nourrir les tissus."</p>
+    <div class="sign"><span class="sign-icon">🌙</span>Yeux secs · vision floue · nocturne diminuée</div>
+    <div class="sign"><span class="sign-icon">🌙</span>Ongles cassants · crampes · tendons raides</div>
+    <div class="sign"><span class="sign-icon">🌙</span>Règles pâles, peu abondantes ou absentes</div>
+    <div class="sign"><span class="sign-icon">🌙</span>Épuisement profond · manque d'élan vital</div>
+    <div class="sign"><span class="sign-icon">🌙</span>Transpiration nocturne · chaleur interne le soir</div>
+  </div>
+  <div class="syn-footer" style="background:var(--vide-bg);">
+    <span class="detox-pill pill-non">✗ Détox contre-indiquée</span>
+    <span class="slide-num">4 / 7</span>
+  </div>
+</div>
+
+<!-- SLIDE 5 · TABLEAU RÉCAP -->
+<div class="slide-label">5 / 7 · Synthèse</div>
+<div class="slide s5">
+  <p class="s5-title">En un coup d'oeil</p>
+  <p class="s5-sub">Les 3 familles · leur signal clé · et la réponse détox</p>
+  <div class="s5-table">
+    <div class="s5-row row-stag">
+      <div class="s5-cell-name stag-name">🌀 Stagnation</div>
+      <div class="s5-cell-desc">Blocage · irritabilité · oppression · règles douloureuses</div>
+      <div style="text-align:center;"><span class="chip chip-ok">Oui ✓</span></div>
+    </div>
+    <div class="s5-row row-exces">
+      <div class="s5-cell-name exces-name">🔥 Excès · Feu</div>
+      <div class="s5-cell-desc">Chaleur · colère · yeux brûlants · maux de tête</div>
+      <div style="text-align:center;"><span class="chip chip-warn">Préparer</span></div>
+    </div>
+    <div class="s5-row row-vide">
+      <div class="s5-cell-name vide-name">🌙 Insuffisance</div>
+      <div class="s5-cell-desc">Sécheresse · épuisement · ongles · vide profond</div>
+      <div style="text-align:center;"><span class="chip chip-non">Non ✗</span></div>
+    </div>
+  </div>
+  <p class="s5-note">
+    ⚠ En présence d'Insuffisance — même partielle — toute détox est contre-indiquée sans tonification préalable. D'abord nourrir le Sang et le Yin. Ensuite seulement mobiliser.
+  </p>
+</div>
+
+<!-- SLIDE 6 · RÈGLE CLÉ -->
+<div class="slide-label">6 / 7 · La règle fondamentale</div>
+<div class="slide s6">
+  <span class="s6-bg-text">VIDE</span>
+  <span class="s6-eyebrow">La règle fondamentale en MTC</span>
+  <p class="s6-quote">
+    On ne nettoie pas<br>
+    ce qui est déjà<br>
+    <em>à plat.</em>
+  </p>
+  <div class="s6-divider"></div>
+  <p class="s6-body">
+    Une détox sur un terrain de Vide, c'est essayer de rincer une éponge sèche — rien ne part, et l'épuisement s'aggrave.<br><br>
+    <strong style="color:#fff; font-weight:500;">D'abord nourrir le Sang et le Yin.<br>Ensuite, seulement, nettoyer.</strong>
+  </p>
+</div>
+
+<!-- SLIDE 7 · CTA -->
+<div class="slide-label">7 / 7 · Appel à l'action</div>
+<div class="slide s7">
+  <span class="s7-badge">Et toi — quel est ton tableau ?</span>
+  <h2 class="s7-title">
+    Identifie ton syndrome<br>du Foie en<br>
+    <em>4 minutes.</em>
+  </h2>
+  <div class="s7-divider"></div>
+  <p class="s7-sub">
+    Quiz diagnostique gratuit · 4 groupes de symptômes<br>
+    Résultat immédiat + indication détox ou pas
+  </p>
+  <a class="s7-cta" href="#">Faire le quiz →</a>
+  <p class="s7-author">Lydéric · Praticien en énergétique chinoise</p>
+</div>
+
+<!-- CAPTIONS -->
+<div class="caption-section">
+
+  <div class="caption-box">
+    <h3>📱 <span>Légende Instagram</span></h3>
+    <p>Faire une détox au printemps — bonne idée en théorie. 🌿
+
+Mais en médecine traditionnelle chinoise, tout dépend de ton tableau clinique. Et beaucoup de gens font une détox sur un foie déjà épuisé. Résultat : ça aggrave les choses.
+
+Voici les 3 grandes familles à connaître 👇
+
+🌀 Stagnation — le Qi est bloqué. Irritabilité, oppression, règles douloureuses.
+→ Détox possible ✓
+
+🔥 Excès · Feu — la chaleur monte. Maux de tête, colère, yeux qui brûlent.
+→ Préparer le terrain d'abord ⚠
+
+🌙 Insuffisance · Vide — le foie est épuisé. Yeux secs, ongles cassants, fatigue profonde.
+→ Détox contre-indiquée ✗
+
+La règle d'or : on ne nettoie pas ce qui est déjà à plat.
+D'abord nourrir. Ensuite mobiliser.
+
+Tu veux savoir dans quelle famille tu te trouves ? 👇
+Le quiz diagnostique est en bio — 4 minutes, résultat immédiat.
+
+Sauvegarde ce post pour y revenir 🔖</p>
+    <p class="hashtags">#MTC #ÉnergétiqueChinoise #Foie #DétoxNaturelle #Printemps #QiGong #SantéNaturelle #MédecineDouce #BienEtre #TCM #SoinsDuFoie #SantéHolistique #FoieEnSanté #NaturoFrance</p>
+  </div>
+
+  <div class="caption-box">
+    <h3>💻 <span>Post Facebook</span></h3>
+    <p>🌿 Détox de printemps — mais pas pour tout le monde.
+
+En médecine traditionnelle chinoise, décider de faire une détox sans connaître son tableau clinique, c'est un peu comme prendre un médicament sans savoir ce qu'on a. Ça peut aider… ou aggraver.
+
+Voici les 3 grandes familles de déséquilibre du Foie — et ce qu'elles impliquent pour la détox :
+
+🌀 La Stagnation du Qi du Foie
+Le Qi est bloqué — l'énergie ne circule plus. On se sent oppressé sous les côtes, irritable, les règles sont douloureuses, on soupire souvent. Dans ce cas, une détox est possible et bénéfique. Elle aide à libérer ce qui stagne.
+
+🔥 Le Feu du Foie — Excès de Yang
+La stagnation a chauffé. Le feu monte : maux de tête aux tempes, yeux qui brûlent, goût amer, colère rapide, bouffées de chaleur. Là, il faut d'abord refroidir le terrain avant de mobiliser. Une détox trop tôt peut attiser le feu.
+
+🌙 Le Vide du Foie — Insuffisance de Sang et de Yin
+Le foie est épuisé. Il ne nourrit plus les tissus qu'il gouverne : yeux secs, ongles cassants, crampes, fatigue profonde, transpiration nocturne. Dans ce cas, la détox est contre-indiquée. D'abord nourrir. Ensuite nettoyer.
+
+💡 La règle fondamentale en MTC :
+On ne nettoie pas ce qui est déjà à plat. Une détox sur un terrain de vide, c'est comme rincer une éponge sèche — rien ne part, et l'épuisement s'aggrave.
+
+👇 Tu veux identifier ton tableau en 4 minutes ?
+Le lien vers le quiz diagnostique gratuit est en commentaire.</p>
+    <p class="hashtags">#MTC #MédecineTraditionnelleChinoise #Foie #DétoxPrintemps #QiGong #ÉnergétiqueChinoise #SantéNaturelle #BienÊtre #MédecineDouce #SantéFéminine</p>
+  </div>
+
+</div>
+
+</body>
+</html>
